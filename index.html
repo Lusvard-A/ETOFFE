@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ÉTOFFE — Shopify Boutique Case Study | Lusvard Arakelyan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf8f5;
+  --tile:#ffffff;
+  --tile-hi:#f3efe8;
+  --line:#e5dfd5;
+  --fg:#1a1816;
+  --mut:#57524b;
+  --burgundy:#5a1d2a;
+  --green:#1e3a2f;
+  --gold:#b08d47;
+  --gold-soft:#f5efe0;
+  --r:8px;
+  --tr:all .25s ease;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:15.5px/1.68 'Inter',system-ui,sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:-.015em;margin:0;font-weight:600}
+a{color:var(--burgundy);text-decoration:none}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:auto;padding:0 1.5rem}
+
+/* HEADER & NAV */
+nav{position:sticky;top:0;z-index:40;background:rgba(250,248,245,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:1rem}
+.logo{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:1.45rem;color:var(--fg);letter-spacing:.04em}
+.logo span{color:var(--burgundy)}
+.nl{display:flex;gap:1.25rem;flex-wrap:wrap;justify-content:center}
+.nl a{color:var(--mut);font-size:.83rem;font-weight:500;transition:var(--tr);padding:.25rem 0;border-bottom:1.5px solid transparent}
+.nl a:hover{color:var(--burgundy);border-bottom-color:var(--gold)}
+.cta{background:var(--burgundy);color:#ffffff;border-radius:var(--r);padding:.55rem 1.15rem;font-weight:600;font-size:.82rem;transition:var(--tr);white-space:nowrap}
+.cta:hover{background:var(--green);color:#ffffff}
+@media(max-width:960px){.nl{display:none}}
+
+/* HERO */
+.hero{padding:3.5rem 0 4rem;border-bottom:1px solid var(--line)}
+.hero-box{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:2.8rem;box-shadow:0 8px 30px rgba(26,24,22,.04);position:relative;overflow:hidden}
+.hero-box::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--burgundy),var(--gold),var(--green))}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;background:var(--gold-soft);border:1px solid #e3d5b8;color:var(--burgundy);padding:.32rem .85rem;border-radius:6px;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1.2rem}
+.hero h1{font-size:clamp(2.3rem,4.4vw,3.6rem);line-height:1.08;margin-bottom:1rem;color:var(--fg)}
+.hero h1 em{font-style:italic;color:var(--burgundy)}
+.hero-lead{color:var(--mut);max-width:66ch;font-size:1.02rem;margin:0 0 1.75rem}
+.palette-bar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:1.4rem;border-top:1px solid var(--line);justify-content:space-between}
+.swatches{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;font-size:.8rem;color:var(--mut);font-weight:500}
+.swatch{display:inline-flex;align-items:center;gap:.4rem;background:var(--bg);border:1px solid var(--line);padding:.3rem .65rem;border-radius:6px}
+.swatch i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.jump-pills{display:flex;gap:.5rem;flex-wrap:wrap}
+.pill{background:var(--tile-hi);color:var(--fg);border:1px solid var(--line);padding:.4rem .8rem;border-radius:6px;font-size:.78rem;font-weight:600;transition:var(--tr)}
+.pill:hover{border-color:var(--burgundy);color:var(--burgundy)}
+
+/* CASE STUDY SECTIONS */
+.cs-section{padding:4.2rem 0;border-bottom:1px solid var(--line)}
+.cs-section:nth-of-type(even){background:#f5f2ec}
+.cs-card{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 6px 24px rgba(26,24,22,.035)}
+.cs-top{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;padding:2.4rem;align-items:start}
+@media(max-width:900px){.cs-top{grid-template-columns:1fr;padding:1.6rem}}
+
+.sec-num{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:.45rem;display:block}
+.cs-info h2{font-size:clamp(1.85rem,3.2vw,2.5rem);line-height:1.15;margin-bottom:.75rem;color:var(--fg)}
+.role-tag{display:inline-block;background:var(--tile-hi);border:1px solid var(--line);color:var(--green);font-size:.8rem;font-weight:600;padding:.38rem .8rem;border-radius:6px;margin-bottom:1.15rem}
+.cs-info p{color:var(--mut);margin:0 0 1.25rem;font-size:.96rem}
+.adapt-note{font-size:.84rem;color:var(--burgundy);background:var(--gold-soft);border-left:3px solid var(--gold);padding:.65rem .9rem;border-radius:0 6px 6px 0}
+
+/* VIDEO FRAME */
+.media-frame{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#121110}
+.browser-bar{background:var(--tile-hi);padding:.55rem .85rem;display:flex;align-items:center;gap:.4rem;border-bottom:1px solid var(--line)}
+.browser-bar i{width:8px;height:8px;border-radius:2px;background:#cbd5e1;display:block}
+.browser-bar span{margin-left:auto;font-size:.72rem;color:var(--mut);font-weight:600}
+.media-frame video{width:100%;aspect-ratio:16/10;object-fit:cover;background:#000}
+
+/* SCREENSHOT GALLERY STRIP */
+.gallery-wrap{padding:1.5rem 2.4rem 2.2rem;border-top:1px solid var(--line);background:var(--bg)}
+@media(max-width:900px){.gallery-wrap{padding:1.3rem 1.6rem 1.8rem}}
+.gallery-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}
+.gallery-head h3{font-family:'Inter',sans-serif;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700}
+.gallery-head span{font-size:.8rem;color:var(--mut)}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:.75rem}
+.sg button{padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--tile);cursor:zoom-in;transition:var(--tr);aspect-ratio:4/3}
+.sg button:hover{border-color:var(--burgundy);transform:translateY(-2px);box-shadow:0 6px 16px rgba(26,24,22,.08)}
+.sg img{width:100%;height:100%;object-fit:cover}
+
+/* EXTRA MODULES GRID */
+.extra-wrap{padding:4.2rem 0}
+.extra-head{margin-bottom:2rem}
+.extra-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem);margin-bottom:.35rem}
+.extra-head p{color:var(--mut);margin:0}
+.extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.4rem}
+.extra-card{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.extra-card video{width:100%;aspect-ratio:16/10;object-fit:cover;background:#000}
+.extra-body{padding:1.4rem;flex:1;display:flex;flex-direction:column}
+.extra-body h3{font-size:1.45rem;margin-bottom:.35rem}
+.extra-body p{color:var(--mut);font-size:.88rem;margin:0 0 1rem}
+.mini-sg{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin-top:auto}
+.mini-sg button{padding:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;aspect-ratio:4/3;cursor:zoom-in;background:var(--tile-hi)}
+.mini-sg img{width:100%;height:100%;object-fit:cover}
+
+/* FOOTER */
+footer{padding:3.5rem 0 2.5rem;border-top:1px solid var(--line);background:var(--tile)}
+.fbox{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.fbox h2{font-size:2rem;margin-bottom:.25rem}
+.fbox p{color:var(--mut);margin:0;font-size:.92rem}
+.fbtns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn-sec{background:var(--tile-hi);color:var(--fg);border:1px solid var(--line);border-radius:var(--r);padding:.65rem 1.2rem;font-weight:600;font-size:.85rem;transition:var(--tr)}
+.btn-sec:hover{border-color:var(--burgundy);color:var(--burgundy)}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:70;background:rgba(15,14,13,.92);backdrop-filter:blur(6px);display:grid;place-items:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .2s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb-inner{position:relative;max-width:1100px;width:100%;display:grid;place-items:center}
+.lb img{max-width:100%;max-height:84vh;border-radius:8px;border:1px solid rgba(255,255,255,.15)}
+.lb-cap{color:#e5dfd5;font-size:.85rem;margin-top:.75rem;text-align:center}
+.lb-close,.lb-nav{position:fixed;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:6px;width:42px;height:42px;cursor:pointer;font-size:1.1rem;display:grid;place-items:center;transition:var(--tr)}
+.lb-close:hover,.lb-nav:hover{background:var(--burgundy);border-color:var(--burgundy)}
+.lb-close{top:1.2rem;right:1.2rem}
+.lb-prev{left:1.2rem;top:50%;transform:translateY(-50%)}
+.lb-next{right:1.2rem;top:50%;transform:translateY(-50%)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">ÉTOFFE <span>×</span> Lusvard.dev</a>
+    <div class="nl">
+      <a href="#demo-store">Demo Store</a>
+      <a href="#product-page">Product Page</a>
+      <a href="#collection-page">Collection Page</a>
+      <a href="#care-guide">Care Guide</a>
+      <a href="#landing-page">Natural Materials</a>
+      <a href="#additional-sections">More Sections</a>
+    </div>
+    <a class="cta" href="mailto:arakelyanlusvard@gmail.com?subject=Custom%20Shopify%20Store%20Inquiry">Adapt for Your Brand</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-box">
+      <div class="eyebrow">Shopify Store Showcase &amp; Case Study</div>
+      <h1>ÉTOFFE — Multi-Brand <em>Natural Fabric</em> Boutique</h1>
+      <p class="hero-lead">A complete Shopify concept storefront built with custom Liquid, HTML, and CSS around a timeless, quiet-luxury aesthetic—combining editorial storytelling, interactive shopping tools, and fabric education across every template.</p>
+      <div class="palette-bar">
+        <div class="swatches">
+          <span>Brand Palette:</span>
+          <span class="swatch"><i style="background:#5a1d2a"></i>Burgundy</span>
+          <span class="swatch"><i style="background:#1e3a2f"></i>Forest Green</span>
+          <span class="swatch"><i style="background:#b08d47"></i>Champagne Gold</span>
+        </div>
+        <div class="jump-pills">
+          <a class="pill" href="#demo-store">01. Homepage</a>
+          <a class="pill" href="#product-page">02. Product</a>
+          <a class="pill" href="#collection-page">03. Collection</a>
+          <a class="pill" href="#care-guide">04. Care Guide</a>
+          <a class="pill" href="#landing-page">05. Landing Page</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="sections-container"></main>
+
+<section class="extra-wrap" id="additional-sections">
+  <div class="wrap">
+    <div class="extra-head">
+      <h2>Additional Custom Sections &amp; Templates</h2>
+      <p>Supporting Shopify templates and custom Liquid components built within the same ÉTOFFE design system.</p>
+    </div>
+    <div class="extra-grid" id="extra-grid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap fbox">
+    <div>
+      <h2>Want this tailored to your Shopify store?</h2>
+      <p>Every section, color palette, and page template can be adapted to your brand, products, and audience.</p>
+    </div>
+    <div class="fbtns">
+      <a class="cta" href="mailto:arakelyanlusvard@gmail.com?subject=Shopify%20Store%20Project">Email Lusvard</a>
+      <a class="btn-sec" href="https://t.me/Lusvard_Arakelyan" target="_blank" rel="noopener">Telegram @Lusvard_Arakelyan</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb">
+  <button class="lb-close" id="lbx" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" id="lbp" aria-label="Previous">‹</button>
+  <div class="lb-inner">
+    <img id="lbimg" src="" alt="Preview">
+    <div class="lb-cap" id="lbcap"></div>
+  </div>
+  <button class="lb-nav lb-next" id="lbn" aria-label="Next">›</button>
+</div>
+
+<script>
+const S = t => "Screenshot 2026-11-10 " + t + ".png";
+
+const CASE_STUDIES = [
+  {
+    id: "demo-store",
+    num: "01 / Flagship Storefront",
+    title: "Shopify Demo Store for ÉTOFFE Multi-Brand Natural Fabric Boutique",
+    role: "Shopify Designer & Developer | Branding & Custom Sections",
+    desc: "This is a Shopify demo store for a concept natural fabric boutique, designed around a timeless, quiet-luxury aesthetic. I kept it elegant, editorial and easy to navigate, so shoppers can browse by fabric, season and look. The homepage includes a video intro, arched product cards, a shoppable lookbook, bundle discounts, a styling quiz, seasonal fabric guides, a “cost per wear” section and a Paris showroom block, with custom Liquid, HTML and CSS in a burgundy, green and gold palette.",
+    adapt: "The design can be fully adapted to your brand, products and audience.",
+    video: "home page.mp4",
+    poster: "home page.png",
+    imgs: ["home page.png",S("194240"),S("194424"),S("194457"),S("194541"),S("194614"),S("194642"),S("194659"),S("194750"),S("194820"),S("194849"),S("194910"),S("195011")]
+  },
+  {
+    id: "product-page",
+    num: "02 / Product Experience",
+    title: "Shopify Product Page for ÉTOFFE Natural Fabric Boutique",
+    role: "Shopify Designer & Developer | Product Page UX & Custom Sections",
+    desc: "This is a custom product page for a Shopify demo store of a concept natural fabric boutique, designed around a timeless, quiet-luxury aesthetic. I focused on helping shoppers buy with confidence: clear fabric information, easy size selection with a size guide popup, brand fit notes and simple care guidance. Everything is styled in a burgundy, forest green and gold palette, with custom Liquid, HTML and CSS where the theme needed it.",
+    adapt: "The layout and details can be fully adapted to your brand, products and audience.",
+    video: "product.mp4",
+    poster: "products.png",
+    imgs: ["products.png",S("221556"),S("221639"),S("221715"),S("221746"),S("221818"),S("221842"),S("222231")]
+  },
+  {
+    id: "collection-page",
+    num: "03 / Merchandising & Discovery",
+    title: "Shopify Collection Page for ÉTOFFE Natural Fabric Boutique",
+    role: "Shopify Designer & Developer | Collection Page UX & Educational Content Design",
+    desc: "This is a custom fabrics collection page for a Shopify demo store of a concept natural fabric boutique, designed around a timeless, quiet-luxury aesthetic. Shoppers can explore each fabric, learn what it is, see how it feels and wears, and read short care tips before following a link to the full care guide. I turned product education into an easy way to browse, using custom Liquid, HTML and CSS in a burgundy, green and gold palette.",
+    adapt: "The layout can be fully adapted to your brand, products and audience.",
+    video: "fabrics.mp4",
+    poster: "fabrics.png",
+    imgs: ["fabrics.png",S("220933"),S("221010"),S("221037"),S("221105"),S("221152"),S("221235"),S("221342"),S("221411"),S("221432"),S("221457")]
+  },
+  {
+    id: "care-guide",
+    num: "04 / Editorial & Retention",
+    title: "Shopify Care Guide Blog Post for ÉTOFFE Natural Fabric Boutique",
+    role: "Shopify Designer & Developer | Blog Post Design & Educational Content UX",
+    desc: "This is a fabric care guide for a Shopify demo store of a concept natural fabric boutique, built as a blog post with a timeless, quiet-luxury look. It explains how to look after each fabric type, with short videos and clear tips, so shoppers feel confident buying and keeping natural fibres. The guide is easy to reach from the homepage header, and styled in a burgundy, green and gold palette with custom Liquid, HTML and CSS.",
+    adapt: "The layout can be fully adapted to your brand, products and audience.",
+    video: "care guide.mp4",
+    poster: "care guide.png",
+    imgs: ["care guide.png",S("215855"),S("215909"),S("220134"),S("220201"),S("220555"),S("220608"),S("220621"),S("220634"),S("220644"),S("220705")]
+  },
+  {
+    id: "landing-page",
+    num: "05 / Brand Storytelling & Conversion",
+    title: "Shopify Landing Page for Natural Materials for ÉTOFFE Boutique",
+    role: "Shopify Designer & Developer | Landing Page Design & Educational Content UX",
+    desc: "This is an educational landing page for a Shopify demo store of a concept natural fabric boutique, designed with a timeless, quiet-luxury look. It explains why natural materials matter, how to choose and care for them, which fabric suits which type of clothing, and how they compare with typical fast fashion. The page turns learning into confident shopping, with custom Liquid, HTML and CSS in a burgundy, green and gold palette.",
+    adapt: "The layout can be fully adapted to your brand, products and audience.",
+    video: "landing page.mp4",
+    poster: "landing page.png",
+    imgs: ["landing page.png",S("192107"),S("192358"),S("192729"),S("192756"),S("193012"),S("193052"),S("193300"),S("193322"),S("193903"),S("194027"),S("194044"),S("194107")]
+  }
+];
+
+const EXTRAS = [
+  {
+    title: "Custom Liquid Size Chart Modal",
+    desc: "Responsive measurement table and modal popup triggered directly from the product page for confident sizing.",
+    video: "size chart.mp4",
+    poster: S("222231"),
+    imgs: [S("222231"),S("222314"),S("222345"),S("222406"),S("222447")]
+  },
+  {
+    title: "Editorial About Us Page",
+    desc: "Brand heritage page with balanced editorial typography and warm storytelling aligned with the boutique identity.",
+    video: "about us .mp4",
+    poster: S("195750"),
+    imgs: [S("195658"),S("195728"),S("195750"),S("195825"),S("195903"),S("195953"),S("200019")]
+  },
+  {
+    title: "Accessories Collection Grid",
+    desc: "Curated accessories collection template with compact product cards and cross-sell merchandising.",
+    video: "accessories.mp4",
+    poster: S("220849"),
+    imgs: [S("220737"),S("220808"),S("220835"),S("220849")]
+  }
+];
+
+const container = document.getElementById("sections-container");
+container.innerHTML = CASE_STUDIES.map((item, sIdx) => `
+  <section class="cs-section" id="${item.id}">
+    <div class="wrap">
+      <article class="cs-card">
+        <div class="cs-top">
+          <div class="cs-info">
+            <span class="sec-num">${item.num}</span>
+            <h2>${item.title}</h2>
+            <div class="role-tag">My role: ${item.role}</div>
+            <p>${item.desc}</p>
+            <div class="adapt-note">${item.adapt}</div>
+          </div>
+          <div class="media-frame">
+            <div class="browser-bar"><i></i><i></i><i></i><span>Live Walkthrough — ${item.video}</span></div>
+            <video src="${item.video}" poster="${item.poster}" controls playsinline preload="metadata"></video>
+          </div>
+        </div>
+        <div class="gallery-wrap">
+          <div class="gallery-head">
+            <h3>Section Screenshots (${item.imgs.length})</h3>
+            <span>Click any screenshot to inspect full screen</span>
+          </div>
+          <div class="sg">
+            ${item.imgs.map((img, iIdx) => `
+              <button type="button" data-group="main" data-s="${sIdx}" data-i="${iIdx}" aria-label="View ${img}">
+                <img src="${img}" alt="${item.title} screenshot ${iIdx + 1}" loading="lazy">
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+`).join("");
+
+const extraGrid = document.getElementById("extra-grid");
+extraGrid.innerHTML = EXTRAS.map((ex, eIdx) => `
+  <article class="extra-card">
+    <div class="browser-bar"><i></i><i></i><i></i><span>${ex.video}</span></div>
+    <video src="${ex.video}" poster="${ex.poster}" controls playsinline preload="metadata"></video>
+    <div class="extra-body">
+      <h3>${ex.title}</h3>
+      <p>${ex.desc}</p>
+      <div class="mini-sg">
+        ${ex.imgs.map((img, iIdx) => `
+          <button type="button" data-group="extra" data-s="${eIdx}" data-i="${iIdx}" aria-label="View ${img}">
+            <img src="${img}" alt="${ex.title} screenshot ${iIdx + 1}" loading="lazy">
+          </button>
+        `).join("")}
+      </div>
+    </div>
+  </article>
+`).join("");
+
+let currentList = [];
+let currentIndex = 0;
+const lb = document.getElementById("lb");
+const lbImg = document.getElementById("lbimg");
+const lbCap = document.getElementById("lbcap");
+
+function showLb(idx) {
+  currentIndex = (idx + currentList.length) % currentList.length;
+  const file = currentList[currentIndex];
+  lbImg.src = file;
+  lbCap.textContent = `${file} (${currentIndex + 1} of ${currentList.length})`;
+  lb.classList.add("on");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLb() {
+  lb.classList.remove("on");
+  document.body.style.overflow = "";
+}
+
+document.addEventListener("click", e => {
+  const btn = e.target.closest("[data-group]");
+  if (!btn) return;
+  const grp = btn.dataset.group;
+  const s = +btn.dataset.s;
+  const i = +btn.dataset.i;
+  currentList = grp === "main" ? CASE_STUDIES[s].imgs : EXTRAS[s].imgs;
+  showLb(i);
+});
+
+document.getElementById("lbx").onclick = closeLb;
+document.getElementById("lbp").onclick = () => showLb(currentIndex - 1);
+document.getElementById("lbn").onclick = () => showLb(currentIndex + 1);
+lb.onclick = e => { if (e.target === lb) closeLb(); };
+addEventListener("keydown", e => {
+  if (!lb.classList.contains("on")) return;
+  if (e.key === "Escape") closeLb();
+  if (e.key === "ArrowLeft") showLb(currentIndex - 1);
+  if (e.key === "ArrowRight") showLb(currentIndex + 1);
+});
+</script>
+</body>
+</html>
