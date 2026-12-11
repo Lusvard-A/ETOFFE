@@ -78,7 +78,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .browser-bar span{margin-left:auto;font-size:.72rem;color:var(--mut);font-weight:600}
 .media-frame video{width:100%;aspect-ratio:16/10;object-fit:cover;background:#000}
 
-/* SCREENSHOT GALLERY STRIP */
+/* GALLERY STRIP */
 .gallery-wrap{padding:1.5rem 2.4rem 2.2rem;border-top:1px solid var(--line);background:var(--bg)}
 @media(max-width:900px){.gallery-wrap{padding:1.3rem 1.6rem 1.8rem}}
 .gallery-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}
@@ -214,6 +214,7 @@ const CASE_STUDIES = [
     role: "Shopify Designer & Developer | Branding & Custom Sections",
     desc: "This is a Shopify demo store for a concept natural fabric boutique, designed around a timeless, quiet-luxury aesthetic. I kept it elegant, editorial and easy to navigate, so shoppers can browse by fabric, season and look. The homepage includes a video intro, arched product cards, a shoppable lookbook, bundle discounts, a styling quiz, seasonal fabric guides, a “cost per wear” section and a Paris showroom block, with custom Liquid, HTML and CSS in a burgundy, green and gold palette.",
     adapt: "The design can be fully adapted to your brand, products and audience.",
+    galleryLabel: "Storefront Stills",
     video: "home page.mp4",
     poster: "home page.png",
     imgs: ["home page.png",S("194240"),S("194424"),S("194457"),S("194541"),S("194614"),S("194642"),S("194659"),S("194750"),S("194820"),S("194849"),S("194910"),S("195011")]
@@ -225,6 +226,7 @@ const CASE_STUDIES = [
     role: "Shopify Designer & Developer | Product Page UX & Custom Sections",
     desc: "This is a custom product page for a Shopify demo store of a concept natural fabric boutique, designed around a timeless, quiet-luxury aesthetic. I focused on helping shoppers buy with confidence: clear fabric information, easy size selection with a size guide popup, brand fit notes and simple care guidance. Everything is styled in a burgundy, forest green and gold palette, with custom Liquid, HTML and CSS where the theme needed it.",
     adapt: "The layout and details can be fully adapted to your brand, products and audience.",
+    galleryLabel: "PDP Layout Views",
     video: "product.mp4",
     poster: "products.png",
     imgs: ["products.png",S("221556"),S("221639"),S("221715"),S("221746"),S("221818"),S("221842"),S("222231")]
@@ -236,6 +238,7 @@ const CASE_STUDIES = [
     role: "Shopify Designer & Developer | Collection Page UX & Educational Content Design",
     desc: "This is a custom fabrics collection page for a Shopify demo store of a concept natural fabric boutique, designed around a timeless, quiet-luxury aesthetic. Shoppers can explore each fabric, learn what it is, see how it feels and wears, and read short care tips before following a link to the full care guide. I turned product education into an easy way to browse, using custom Liquid, HTML and CSS in a burgundy, green and gold palette.",
     adapt: "The layout can be fully adapted to your brand, products and audience.",
+    galleryLabel: "Fabric Grid Views",
     video: "fabrics.mp4",
     poster: "Screenshot 2026-12-11 153251.png",
     imgs: [
@@ -253,6 +256,7 @@ const CASE_STUDIES = [
     role: "Shopify Designer & Developer | Blog Post Design & Educational Content UX",
     desc: "This is a fabric care guide for a Shopify demo store of a concept natural fabric boutique, built as a blog post with a timeless, quiet-luxury look. It explains how to look after each fabric type, with short videos and clear tips, so shoppers feel confident buying and keeping natural fibres. The guide is easy to reach from the homepage header, and styled in a burgundy, green and gold palette with custom Liquid, HTML and CSS.",
     adapt: "The layout can be fully adapted to your brand, products and audience.",
+    galleryLabel: "Guide Frames",
     video: "care guide.mp4",
     poster: "care guide.png",
     imgs: ["care guide.png",S("215855"),S("215909"),S("220134"),S("220201"),S("220555"),S("220608"),S("220621"),S("220634"),S("220644"),S("220705")]
@@ -264,6 +268,7 @@ const CASE_STUDIES = [
     role: "Shopify Designer & Developer | Landing Page Design & Educational Content UX",
     desc: "This is an educational landing page for a Shopify demo store of a concept natural fabric boutique, designed with a timeless, quiet-luxury look. It explains why natural materials matter, how to choose and care for them, which fabric suits which type of clothing, and how they compare with typical fast fashion. The page turns learning into confident shopping, with custom Liquid, HTML and CSS in a burgundy, green and gold palette.",
     adapt: "The layout can be fully adapted to your brand, products and audience.",
+    galleryLabel: "Editorial Frames",
     video: "landing page.mp4",
     poster: "landing page.png",
     imgs: ["landing page.png",S("192107"),S("192358"),S("192729"),S("192756"),S("193012"),S("193052"),S("193300"),S("193322"),S("193903"),S("194027"),S("194044"),S("194107")]
@@ -308,7 +313,7 @@ container.innerHTML = CASE_STUDIES.map((item, sIdx) => `
             <div class="adapt-note">${item.adapt}</div>
           </div>
           <div class="media-frame">
-            <div class="browser-bar"><i></i><i></i><i></i><span>Walkthrough — ${item.video}</span></div>
+            <div class="browser-bar"><i></i><i></i><i></i><span>Live Walkthrough</span></div>
             <video src="${item.video}" poster="${item.poster}" controls playsinline preload="auto">
               <source src="${item.video}" type="video/mp4">
             </video>
@@ -316,13 +321,13 @@ container.innerHTML = CASE_STUDIES.map((item, sIdx) => `
         </div>
         <div class="gallery-wrap">
           <div class="gallery-head">
-            <h3>Visual Captures (${item.imgs.length})</h3>
+            <h3>${item.galleryLabel} (${item.imgs.length})</h3>
             <span>Click any image to view full screen</span>
           </div>
           <div class="sg">
             ${item.imgs.map((img, iIdx) => `
               <button type="button" data-group="main" data-s="${sIdx}" data-i="${iIdx}" aria-label="View ${img}">
-                <img src="${img}" alt="${item.title} capture ${iIdx + 1}" loading="lazy">
+                <img src="${img}" alt="${item.title} preview ${iIdx + 1}" loading="lazy">
               </button>
             `).join("")}
           </div>
@@ -335,7 +340,7 @@ container.innerHTML = CASE_STUDIES.map((item, sIdx) => `
 const extraGrid = document.getElementById("extra-grid");
 extraGrid.innerHTML = EXTRAS.map((ex, eIdx) => `
   <article class="extra-card">
-    <div class="browser-bar"><i></i><i></i><i></i><span>${ex.video}</span></div>
+    <div class="browser-bar"><i></i><i></i><i></i><span>Live Walkthrough</span></div>
     <video src="${ex.video}" poster="${ex.poster}" controls playsinline preload="auto">
       <source src="${ex.video}" type="video/mp4">
     </video>
@@ -345,7 +350,7 @@ extraGrid.innerHTML = EXTRAS.map((ex, eIdx) => `
       <div class="mini-sg">
         ${ex.imgs.map((img, iIdx) => `
           <button type="button" data-group="extra" data-s="${eIdx}" data-i="${iIdx}" aria-label="View ${img}">
-            <img src="${img}" alt="${ex.title} capture ${iIdx + 1}" loading="lazy">
+            <img src="${img}" alt="${ex.title} preview ${iIdx + 1}" loading="lazy">
           </button>
         `).join("")}
       </div>
