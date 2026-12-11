@@ -237,8 +237,14 @@ const CASE_STUDIES = [
     desc: "This is a custom fabrics collection page for a Shopify demo store of a concept natural fabric boutique, designed around a timeless, quiet-luxury aesthetic. Shoppers can explore each fabric, learn what it is, see how it feels and wears, and read short care tips before following a link to the full care guide. I turned product education into an easy way to browse, using custom Liquid, HTML and CSS in a burgundy, green and gold palette.",
     adapt: "The layout can be fully adapted to your brand, products and audience.",
     video: "fabrics.mp4",
-    poster: "fabrics.png",
-    imgs: ["fabrics.png",S("220933"),S("221010"),S("221037"),S("221105"),S("221152"),S("221235"),S("221342"),S("221411"),S("221432"),S("221457")]
+    poster: "Screenshot 2026-12-11 153251.png",
+    imgs: [
+      "Screenshot 2026-12-11 153251.png",
+      "Screenshot 2026-12-11 153239.png",
+      "Screenshot 2026-12-11 153220.png",
+      "Screenshot 2026-12-11 153147.png",
+      "Screenshot 2026-12-11 153118.png"
+    ]
   },
   {
     id: "care-guide",
@@ -302,19 +308,21 @@ container.innerHTML = CASE_STUDIES.map((item, sIdx) => `
             <div class="adapt-note">${item.adapt}</div>
           </div>
           <div class="media-frame">
-            <div class="browser-bar"><i></i><i></i><i></i><span>Live Walkthrough — ${item.video}</span></div>
-            <video src="${item.video}" poster="${item.poster}" controls playsinline preload="metadata"></video>
+            <div class="browser-bar"><i></i><i></i><i></i><span>Walkthrough — ${item.video}</span></div>
+            <video src="${item.video}" poster="${item.poster}" controls playsinline preload="auto">
+              <source src="${item.video}" type="video/mp4">
+            </video>
           </div>
         </div>
         <div class="gallery-wrap">
           <div class="gallery-head">
-            <h3>Section Screenshots (${item.imgs.length})</h3>
-            <span>Click any screenshot to inspect full screen</span>
+            <h3>Visual Captures (${item.imgs.length})</h3>
+            <span>Click any image to view full screen</span>
           </div>
           <div class="sg">
             ${item.imgs.map((img, iIdx) => `
               <button type="button" data-group="main" data-s="${sIdx}" data-i="${iIdx}" aria-label="View ${img}">
-                <img src="${img}" alt="${item.title} screenshot ${iIdx + 1}" loading="lazy">
+                <img src="${img}" alt="${item.title} capture ${iIdx + 1}" loading="lazy">
               </button>
             `).join("")}
           </div>
@@ -328,14 +336,16 @@ const extraGrid = document.getElementById("extra-grid");
 extraGrid.innerHTML = EXTRAS.map((ex, eIdx) => `
   <article class="extra-card">
     <div class="browser-bar"><i></i><i></i><i></i><span>${ex.video}</span></div>
-    <video src="${ex.video}" poster="${ex.poster}" controls playsinline preload="metadata"></video>
+    <video src="${ex.video}" poster="${ex.poster}" controls playsinline preload="auto">
+      <source src="${ex.video}" type="video/mp4">
+    </video>
     <div class="extra-body">
       <h3>${ex.title}</h3>
       <p>${ex.desc}</p>
       <div class="mini-sg">
         ${ex.imgs.map((img, iIdx) => `
           <button type="button" data-group="extra" data-s="${eIdx}" data-i="${iIdx}" aria-label="View ${img}">
-            <img src="${img}" alt="${ex.title} screenshot ${iIdx + 1}" loading="lazy">
+            <img src="${img}" alt="${ex.title} capture ${iIdx + 1}" loading="lazy">
           </button>
         `).join("")}
       </div>
